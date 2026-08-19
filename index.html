@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aviso de privacidad y condiciones de uso de una aplicación doméstica de agregación bancaria (PSD2) para cuentas propias.">
+<meta name="robots" content="index, follow">
+<title>Finanzas personales A. Moreno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root {
+    --bg:        #f4f6f5;
+    --surface:   #ffffff;
+    --ink:       #141a19;
+    --ink-soft:  #4d5a58;
+    --ink-faint: #7d8a88;
+    --line:      #dde3e1;
+    --accent:    #10544e;
+    --accent-bg: #e4efec;
+    --warn:      #7a4a12;
+    --warn-bg:   #f6edde;
+    --radius: 3px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0e1211;
+      --surface:   #161c1b;
+      --ink:       #e8edeb;
+      --ink-soft:  #a7b4b1;
+      --ink-faint: #7d8a88;
+      --line:      #27302e;
+      --accent:    #6fbdb2;
+      --accent-bg: #16302c;
+      --warn:      #d9ae74;
+      --warn-bg:   #2e2416;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:        #0e1211;
+    --surface:   #161c1b;
+    --ink:       #e8edeb;
+    --ink-soft:  #a7b4b1;
+    --ink-faint: #7d8a88;
+    --line:      #27302e;
+    --accent:    #6fbdb2;
+    --accent-bg: #16302c;
+    --warn:      #d9ae74;
+    --warn-bg:   #2e2416;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hoja {
+    max-width: 47rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem) 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  header { display: flex; flex-direction: column; gap: 1rem; }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  h1 {
+    font-family: Newsreader, Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5.5vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .entradilla {
+    font-family: Newsreader, Georgia, serif;
+    font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 40rem;
+  }
+
+  .ficha {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1.5rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+  }
+  .ficha dt {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 0.25rem;
+  }
+  .ficha dd { margin: 0; color: var(--ink); }
+
+  section { display: flex; flex-direction: column; gap: 0.9rem; }
+
+  h2 {
+    font-family: Newsreader, Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 0.8rem;
+    align-items: baseline;
+    text-wrap: balance;
+  }
+  h2 .num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  p { margin: 0; max-width: 40rem; }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; max-width: 40rem; }
+  li::marker { color: var(--ink-faint); }
+
+  .tabla-envoltura { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child th, tr:last-child td { border-bottom: none; }
+  thead th {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+  }
+  tbody th { font-weight: 500; white-space: nowrap; }
+  td { color: var(--ink-soft); }
+
+  .nota {
+    background: var(--accent-bg);
+    border-left: 2px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.94rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .nota.aviso { background: var(--warn-bg); border-left-color: var(--warn); }
+
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.86em;
+    background: var(--accent-bg);
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="hoja">
+  <header>
+    <p class="eyebrow">Aplicación de uso personal</p>
+    <h1>Finanzas personales A.&nbsp;Moreno</h1>
+    <p class="entradilla">
+      Aviso de privacidad y condiciones de uso de una aplicación doméstica que lee, mediante
+      la normativa europea de banca abierta (PSD2), los movimientos de las cuentas bancarias
+      de su propio titular. No se ofrece a terceros ni tiene otros usuarios.
+    </p>
+    <dl class="ficha">
+      <dt>Titular</dt><dd>Alejandro Moreno Prieto</dd>
+      <dt>Contacto</dt><dd><a href="mailto:alejandro.moreno@onubalabs.com">alejandro.moreno@onubalabs.com</a></dd>
+      <dt>Ámbito</dt><dd>Uso personal y no comercial, cuentas propias únicamente</dd>
+      <dt>Actualizado</dt><dd>19 de agosto de 2026</dd>
+    </dl>
+  </header>
+
+  <section>
+    <h2><span class="num">01</span>Qué es esta aplicación</h2>
+    <p>
+      Es un programa que se ejecuta en el ordenador personal de su titular y descarga los
+      movimientos de sus propias cuentas bancarias para llevar el control de gastos e ingresos.
+      La conexión con los bancos se realiza a través de <strong>Enable Banking Oy</strong>,
+      proveedor de servicios de información sobre cuentas registrado y supervisado por la
+      autoridad financiera finlandesa (FIN-FSA).
+    </p>
+    <p>
+      El acceso lo autoriza el propio titular en la web o la app de cada banco, mediante
+      autenticación reforzada (SCA). La aplicación nunca conoce ni almacena las claves de
+      banca electrónica.
+    </p>
+    <div class="nota">
+      El acceso es <strong>de solo lectura</strong>. La aplicación no puede ordenar
+      transferencias, pagos ni ninguna otra operación sobre las cuentas.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>Qué datos se tratan</h2>
+    <div class="tabla-envoltura">
+      <table>
+        <thead>
+          <tr><th scope="col">Categoría</th><th scope="col">Contenido</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Cuentas</th><td>Identificador de la cuenta, IBAN, entidad, divisa y titularidad</td></tr>
+          <tr><th scope="row">Saldos</th><td>Saldo contable y disponible en la fecha de consulta</td></tr>
+          <tr><th scope="row">Movimientos</th><td>Fecha de operación y valor, importe, concepto, contraparte y saldo posterior</td></tr>
+          <tr><th scope="row">Técnicos</th><td>Identificador de sesión y fecha de caducidad del consentimiento</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Todos estos datos se refieren a cuentas de las que el titular de la aplicación es
+      también titular. No se tratan datos de ninguna otra persona más allá de los nombres de
+      contraparte que el propio banco incluye en cada apunte.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>Para qué se usan</h2>
+    <ul>
+      <li>Clasificar gastos e ingresos y consultar su evolución.</li>
+      <li>Separar la actividad personal de la actividad profesional del titular.</li>
+      <li>Preparar resúmenes de movimientos para su asesoría fiscal.</li>
+    </ul>
+    <p>
+      No se utilizan para publicidad, elaboración de perfiles comerciales, cesión a terceros
+      ni ninguna finalidad distinta de las anteriores.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>Dónde se guardan</h2>
+    <p>
+      En una base de datos local en el ordenador del titular, protegida por el cifrado de
+      disco del sistema operativo. No se replican a servidores propios, ni a servicios de
+      almacenamiento en la nube, ni a carpetas sincronizadas.
+    </p>
+    <p>
+      Las credenciales técnicas de la aplicación (clave privada RSA y sesiones) se guardan
+      en el mismo equipo, en un directorio con permisos restringidos al usuario.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>Quién más interviene</h2>
+    <ul>
+      <li>
+        <strong>La entidad bancaria</strong> de cada cuenta, que verifica la identidad del
+        titular y entrega los datos solicitados.
+      </li>
+      <li>
+        <strong>Enable Banking Oy</strong> (Otakaari 5, 02150 Espoo, Finlandia), que
+        proporciona la conexión regulada con los bancos y trata los datos conforme a sus
+        propias condiciones y aviso de privacidad.
+      </li>
+    </ul>
+    <p>No hay ningún otro destinatario. Los datos no se venden ni se comparten.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span>Duración y revocación</h2>
+    <p>
+      El consentimiento de acceso concedido a cada banco caduca por normativa
+      (habitualmente a los 90 días) y debe renovarse con una nueva autenticación reforzada.
+      Puede revocarse en cualquier momento desde el apartado de terceros o consentimientos
+      de la banca electrónica de cada entidad, o simplemente dejando de renovarlo.
+    </p>
+    <p>
+      Los movimientos ya descargados permanecen en el equipo del titular hasta que este
+      borra la base de datos local, lo que puede hacer en cualquier momento.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span>Condiciones de uso</h2>
+    <ul>
+      <li>La aplicación es de uso privado del titular. No se ofrece como servicio a terceros.</li>
+      <li>No se ofrece garantía alguna: se distribuye tal cual, para uso propio.</li>
+      <li>Los datos mostrados son informativos; la información válida es la de cada banco.</li>
+      <li>Los resúmenes fiscales son material de trabajo para una asesoría, no asesoramiento fiscal.</li>
+    </ul>
+    <div class="nota aviso">
+      Si en el futuro esta aplicación se abriera a usuarios distintos de su titular, este
+      documento dejaría de ser aplicable y sería sustituido por una política de privacidad
+      y unas condiciones redactadas para ese supuesto.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span>Contacto</h2>
+    <p>
+      Para cualquier cuestión relativa a esta aplicación:
+      <a href="mailto:alejandro.moreno@onubalabs.com">alejandro.moreno@onubalabs.com</a>.
+      Para cuestiones sobre el tratamiento que realiza el proveedor de la conexión bancaria,
+      los canales de Enable Banking Oy; para las cuentas en sí, los de cada entidad.
+    </p>
+  </section>
+
+  <footer>
+    <p>Documento personal de <code>Finanzas personales A. Moreno</code> · versión de 19 de agosto de 2026.</p>
+    <p>Enable Banking Oy es un proveedor de servicios de información sobre cuentas registrado ante FIN-FSA. Esta aplicación opera a través de su interfaz y no presta servicios de pago.</p>
+  </footer>
+</div>
+</body>
+</html>
