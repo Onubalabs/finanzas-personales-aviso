@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Código de autorización</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #f4f6f5; --surface: #ffffff; --ink: #141a19; --ink-soft: #4d5a58;
+    --ink-faint: #7d8a88; --line: #dde3e1; --accent: #10544e; --accent-bg: #e4efec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1211; --surface: #161c1b; --ink: #e8edeb; --ink-soft: #a7b4b1;
+      --ink-faint: #7d8a88; --line: #27302e; --accent: #6fbdb2; --accent-bg: #16302c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1211; --surface: #161c1b; --ink: #e8edeb; --ink-soft: #a7b4b1;
+    --ink-faint: #7d8a88; --line: #27302e; --accent: #6fbdb2; --accent-bg: #16302c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6; display: flex; align-items: center; justify-content: center;
+    padding: 2rem 1.25rem;
+  }
+  main { width: 100%; max-width: 34rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin: 0;
+  }
+  h1 {
+    font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 1.9rem;
+    line-height: 1.15; margin: 0; text-wrap: balance;
+  }
+  p { margin: 0; color: var(--ink-soft); }
+  .caja {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 3px;
+    padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  #codigo {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; color: var(--ink);
+    word-break: break-all; background: var(--accent-bg); padding: 0.8rem;
+    border-radius: 2px; margin: 0; user-select: all;
+  }
+  button {
+    font: inherit; font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    background: var(--accent); color: var(--bg); border: none; border-radius: 3px;
+    padding: 0.55rem 1.1rem; align-self: flex-start;
+  }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .pie { font-size: 0.85rem; color: var(--ink-faint); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Finanzas personales A. Moreno</p>
+  <h1 id="titulo">Autorización completada</h1>
+  <p id="intro">Copia este código y pégalo en la terminal, donde el script lo está esperando.</p>
+  <div class="caja">
+    <p id="codigo">…</p>
+    <button id="copiar" type="button">Copiar código</button>
+  </div>
+  <p class="pie">
+    El código es de un solo uso y caduca en minutos. No sirve por sí solo: solo puede
+    canjearlo la aplicación que tiene la clave privada, en el ordenador de su titular.
+    <a href="../">Ver el aviso de privacidad</a>.
+  </p>
+</main>
+<script>
+  var params = new URLSearchParams(location.search);
+  var code = params.get("code");
+  var error = params.get("error") || params.get("error_description");
+  var salida = document.getElementById("codigo");
+  if (code) {
+    salida.textContent = code;
+  } else {
+    document.getElementById("titulo").textContent = error ? "La autorización no se completó" : "Aquí no hay ningún código";
+    document.getElementById("intro").textContent = error
+      ? "El banco devolvió: " + error
+      : "Esta página solo tiene sentido como retorno tras autorizar el acceso en tu banco.";
+    salida.textContent = "—";
+    document.getElementById("copiar").disabled = true;
+  }
+  document.getElementById("copiar").addEventListener("click", function () {
+    navigator.clipboard.writeText(salida.textContent).then(function () {
+      var b = document.getElementById("copiar");
+      b.textContent = "Copiado";
+      setTimeout(function () { b.textContent = "Copiar código"; }, 2000);
+    });
+  });
+</script>
+</body>
+</html>
